@@ -1,65 +1,28 @@
----
 nodes:
 - leaf-1a:
     node_type: veos
     ip_addr: 172.31.0.22/23
     version: 4.33.4M
-    ports:
-    - Ethernet1
-    - Ethernet2
-    - Ethernet3
-    - Ethernet47
-    - Ethernet48
 - leaf-1b:
     node_type: veos
     ip_addr: 172.31.0.23/23
     version: 4.33.4M
-    ports:
-    - Ethernet1
-    - Ethernet2
-    - Ethernet47
-    - Ethernet48
 - leaf-2a:
     node_type: veos
     ip_addr: 172.31.0.20/23
     version: 4.33.4M
-    ports:
-    - Ethernet1
-    - Ethernet2
-    - Ethernet3
-    - Ethernet23
-    - Ethernet24
 - leaf-2b:
     node_type: veos
     ip_addr: 172.31.0.21/23
     version: 4.33.4M
-    ports:
-    - Ethernet1
-    - Ethernet2
-    - Ethernet23
-    - Ethernet24
 - spine-1:
     node_type: veos
     ip_addr: 172.31.0.27/23
     version: 4.33.4M
-    ports:
-    - Ethernet1
-    - Ethernet2
-    - Ethernet3
-    - Ethernet4
-    - Ethernet47
-    - Ethernet48
 - spine-2:
     node_type: veos
     ip_addr: 172.31.0.28/23
     version: 4.33.4M
-    ports:
-    - Ethernet1
-    - Ethernet2
-    - Ethernet3
-    - Ethernet4
-    - Ethernet47
-    - Ethernet48
 veos:
   username: cvpadmin
   password: cvp123!

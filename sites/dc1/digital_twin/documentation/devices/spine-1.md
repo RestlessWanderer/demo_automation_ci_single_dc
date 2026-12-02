@@ -65,9 +65,9 @@
 
 ##### IPv6
 
-| Management Interface | Description | Type | VRF | IPv6 Address | IPv6 Gateway | ND RA Disabled | ND RA RX Accept | ND Managed Config Flag | ND Other Config Flag | ND Cache | ND RA DNS Servers |
-| -------------------- | ----------- | ---- | --- | ------------ | ------------ | -------------- | --------------- | ---------------------- | -------------------- | -------- | ----------------- |
-| Management1 | OOB_MANAGEMENT | oob | MGMT | - | - | - | - | - | - | - | - |
+| Management Interface | Description | Type | VRF | IPv6 Address | IPv6 Gateway |
+| -------------------- | ----------- | ---- | --- | ------------ | ------------ |
+| Management1 | OOB_MANAGEMENT | oob | MGMT | - | - |
 
 #### Management Interfaces Device Configuration
 
@@ -135,10 +135,10 @@ clock timezone America/Detroit
 
 NTP servers VRF: MGMT
 
-| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Source Address | Key |
-| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | -------------- | --- |
-| 129.6.15.28 | True | - | - | - | - | - | - | - | - |
-| 129.6.15.29 | - | - | - | - | - | - | - | - | - |
+| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Key |
+| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | --- |
+| 129.6.15.28 | True | - | - | - | - | - | - | - |
+| 129.6.15.29 | - | - | - | - | - | - | - | - |
 
 #### NTP Device Configuration
 
@@ -153,9 +153,9 @@ ntp server vrf MGMT 129.6.15.29
 
 #### Management API HTTP Summary
 
-| HTTP | HTTPS | UNIX-Socket | Default Services | Session Timeout |
-| ---- | ----- | ----------- | ---------------- | --------------- |
-| False | True | - | - | 1440 minutes |
+| HTTP | HTTPS | UNIX-Socket | Default Services |
+| ---- | ----- | ----------- | ---------------- |
+| False | True | - | - |
 
 #### Management API VRF Access
 
@@ -222,7 +222,7 @@ radius-server host 1.1.1.1 vrf MGMT key 7 <removed>
 | --- | --------------- |
 | MGMT | Management1 |
 
-#### IP RADIUS Source Interfaces Device Configuration
+#### IP SOURCE Source Interfaces Device Configuration
 
 ```eos
 !
@@ -233,9 +233,9 @@ ip radius vrf MGMT source-interface Management1
 
 #### AAA Server Groups Summary
 
-| Server Group Name | Type | VRF | IP address | TLS Enabled | TLS Port |
-| ----------------- | ---- | --- | ---------- | ----------- | -------- |
-| DOT1X | radius | MGMT | 1.1.1.1 | - | - |
+| Server Group Name | Type | VRF | IP address |
+| ----------------- | ---- | --- | ---------- |
+| DOT1X | radius | MGMT | 1.1.1.1 |
 
 #### AAA Server Groups Device Configuration
 
@@ -279,9 +279,9 @@ aaa accounting dot1x default start-stop group radius
 
 #### TerminAttr Daemon Summary
 
-| CV Compression | CloudVision Servers | VRF | Authentication | Smash Excludes | Sysdb Excludes | Ingest Exclude | Bypass AAA |
-| -------------- | ------------------- | --- | -------------- | -------------- | -------------- | -------------- | ---------- |
-| gzip | 172.31.0.5:9910 | MGMT | token,/tmp/token | ale,flexCounter,hardware,kni,pulse,strata | /Sysdb/cell/1/agent,/Sysdb/cell/2/agent | - | True |
+| CV Compression | CloudVision Servers | VRF | Authentication | Smash Excludes | Ingest Exclude | Bypass AAA |
+| -------------- | ------------------- | --- | -------------- | -------------- | -------------- | ---------- |
+| gzip | 172.31.0.5:9910 | MGMT | token,/tmp/token | ale,flexCounter,hardware,kni,pulse,strata | /Sysdb/cell/1/agent,/Sysdb/cell/2/agent | True |
 
 #### TerminAttr Daemon Device Configuration
 
@@ -369,6 +369,7 @@ vlan internal order ascending range 1006 1199
 | 33 | v33 | - |
 | 44 | AGPDemo | - |
 | 116 | RVs | - |
+| 300 | THREEHUNDRED | - |
 | 999 | BLACKHOLE | - |
 | 4093 | MLAG_L3 | MLAG |
 | 4094 | MLAG | MLAG |
@@ -401,6 +402,9 @@ vlan 44
 vlan 116
    name RVs
 !
+vlan 300
+   name THREEHUNDRED
+!
 vlan 999
    name BLACKHOLE
 !
@@ -423,10 +427,10 @@ vlan 4094
 
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | Channel-Group |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | ------------- |
-| Ethernet1 | L2_leaf-1a_Ethernet1 | *trunk | *20-23,25,33,44,116,999 | *- | *- | 1 |
-| Ethernet2 | L2_leaf-1b_Ethernet1 | *trunk | *20-23,25,33,44,116,999 | *- | *- | 1 |
-| Ethernet3 | L2_leaf-2a_Ethernet1 | *trunk | *20-23,25,33,44,116,999 | *- | *- | 3 |
-| Ethernet4 | L2_leaf-2b_Ethernet1 | *trunk | *20-23,25,33,44,116,999 | *- | *- | 3 |
+| Ethernet1 | L2_leaf-1a_Ethernet1 | *trunk | *20-23,25,33,44,116,300,999 | *- | *- | 1 |
+| Ethernet2 | L2_leaf-1b_Ethernet1 | *trunk | *20-23,25,33,44,116,300,999 | *- | *- | 1 |
+| Ethernet3 | L2_leaf-2a_Ethernet1 | *trunk | *20-23,25,33,44,116,300,999 | *- | *- | 3 |
+| Ethernet4 | L2_leaf-2b_Ethernet1 | *trunk | *20-23,25,33,44,116,300,999 | *- | *- | 3 |
 | Ethernet47 | MLAG_spine-2_Ethernet47 | *trunk | *- | *- | *MLAG | 47 |
 | Ethernet48 | MLAG_spine-2_Ethernet48 | *trunk | *- | *- | *MLAG | 47 |
 
@@ -475,8 +479,8 @@ interface Ethernet48
 
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | LACP Fallback Timeout | LACP Fallback Mode | MLAG ID | EVPN ESI |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | --------------------- | ------------------ | ------- | -------- |
-| Port-Channel1 | L2_DC1-LEAF1_Port-Channel1 | trunk | 20-23,25,33,44,116,999 | - | - | - | - | 1 | - |
-| Port-Channel3 | L2_DC1-LEAF2_Port-Channel1 | trunk | 20-23,25,33,44,116,999 | - | - | - | - | 3 | - |
+| Port-Channel1 | L2_DC1-LEAF1_Port-Channel1 | trunk | 20-23,25,33,44,116,300,999 | - | - | - | - | 1 | - |
+| Port-Channel3 | L2_DC1-LEAF2_Port-Channel1 | trunk | 20-23,25,33,44,116,300,999 | - | - | - | - | 3 | - |
 | Port-Channel47 | MLAG_spine-2_Port-Channel47 | trunk | - | - | MLAG | - | - | - | - |
 
 #### Port-Channel Interfaces Device Configuration
@@ -486,7 +490,7 @@ interface Ethernet48
 interface Port-Channel1
    description L2_DC1-LEAF1_Port-Channel1
    no shutdown
-   switchport trunk allowed vlan 20-23,25,33,44,116,999
+   switchport trunk allowed vlan 20-23,25,33,44,116,300,999
    switchport mode trunk
    switchport
    mlag 1
@@ -494,7 +498,7 @@ interface Port-Channel1
 interface Port-Channel3
    description L2_DC1-LEAF2_Port-Channel1
    no shutdown
-   switchport trunk allowed vlan 20-23,25,33,44,116,999
+   switchport trunk allowed vlan 20-23,25,33,44,116,300,999
    switchport mode trunk
    switchport
    mlag 3
@@ -519,8 +523,8 @@ interface Port-Channel47
 
 ##### IPv6
 
-| Interface | Description | VRF | IPv6 Addresses |
-| --------- | ----------- | --- | -------------- |
+| Interface | Description | VRF | IPv6 Address |
+| --------- | ----------- | --- | ------------ |
 | Loopback0 | ROUTER_ID | default | - |
 
 #### Loopback Interfaces Device Configuration
@@ -548,6 +552,7 @@ interface Loopback0
 | Vlan33 | v33 | default | - | False |
 | Vlan44 | AGPDemo | default | - | False |
 | Vlan116 | RVs | default | - | False |
+| Vlan300 | THREEHUNDRED | default | - | False |
 | Vlan999 | BLACKHOLE | default | - | False |
 | Vlan4093 | MLAG_L3 | default | 1500 | False |
 | Vlan4094 | MLAG | default | 1500 | False |
@@ -564,15 +569,16 @@ interface Loopback0
 | Vlan33 | default | 10.33.33.2/24 | - | 10.33.33.1 | - | - |
 | Vlan44 | default | 10.44.44.2/24 | - | 10.44.44.1 | - | - |
 | Vlan116 | default | 10.116.116.2/24 | - | 10.116.116.1 | - | - |
+| Vlan300 | default | 10.3.3.2/24 | - | 10.3.3.1 | - | - |
 | Vlan999 | default | 10.200.34.2/24 | - | 10.200.34.1 | - | - |
 | Vlan4093 | default | 10.253.1.2/31 | - | - | - | - |
 | Vlan4094 | default | 10.253.1.0/31 | - | - | - | - |
 
 ##### OSPF
 
-| Interface | OSPF Network Point to Point | OSPF Area | OSPF Cost | OSPF Authentication |
-| --------- | --------------------------- | --------- | --------- | ------------------- |
-| Vlan4093 | True | 0.0.0.0 | - | - |
+| Interface | OSPF Network Point to Point | OSPF Area | OSPF Cost | OSPF Authentication | IPv6 OSPF Process ID | IPv6 OSPF Area | IPv6 OSPF Network Point to Point |
+| --------- | --------------------------- | --------- | --------- | ------------------- | -------------------- | -------------- | -------------------------------- |
+| Vlan4093 | True | 0.0.0.0 | - | - | - | - | - |
 
 #### VLAN Interfaces Device Configuration
 
@@ -625,6 +631,12 @@ interface Vlan116
    no shutdown
    ip address 10.116.116.2/24
    ip virtual-router address 10.116.116.1
+!
+interface Vlan300
+   description THREEHUNDRED
+   no shutdown
+   ip address 10.3.3.2/24
+   ip virtual-router address 10.3.3.1
 !
 interface Vlan999
    description BLACKHOLE
@@ -696,7 +708,7 @@ no ip routing vrf MGMT
 | VRF | Routing Enabled |
 | --- | --------------- |
 | default | False |
-| MGMT | False |
+| MGMT | false |
 
 ### Static Routes
 

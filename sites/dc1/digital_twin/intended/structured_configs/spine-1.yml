@@ -111,10 +111,9 @@ ip_name_server:
   - name: MGMT
     servers:
     - ip_address: 1.1.1.1
-ip_radius:
-  vrfs:
-  - name: MGMT
-    source_interface: Management1
+ip_radius_source_interfaces:
+- name: Management1
+  vrf: MGMT
 ip_routing: true
 ip_virtual_router_mac_address: 00:1c:73:00:dc:01
 local_users:
@@ -195,7 +194,7 @@ port_channel_interfaces:
     enabled: true
     mode: trunk
     trunk:
-      allowed_vlan: 20-23,25,33,44,116,999
+      allowed_vlan: 20-23,25,33,44,116,300,999
 - name: Port-Channel3
   description: L2_DC1-LEAF2_Port-Channel1
   shutdown: false
@@ -204,7 +203,7 @@ port_channel_interfaces:
     enabled: true
     mode: trunk
     trunk:
-      allowed_vlan: 20-23,25,33,44,116,999
+      allowed_vlan: 20-23,25,33,44,116,300,999
 radius_server:
   vrfs:
   - name: MGMT
@@ -323,6 +322,15 @@ vlan_interfaces:
   metadata:
     tenants:
     - DC1
+- name: Vlan300
+  description: THREEHUNDRED
+  shutdown: false
+  ip_address: 10.3.3.2/24
+  ip_virtual_router_addresses:
+  - 10.3.3.1
+  metadata:
+    tenants:
+    - DC1
 - name: Vlan999
   description: BLACKHOLE
   shutdown: false
@@ -389,6 +397,11 @@ vlans:
     - DC1
 - id: 116
   name: RVs
+  metadata:
+    tenants:
+    - DC1
+- id: 300
+  name: THREEHUNDRED
   metadata:
     tenants:
     - DC1
