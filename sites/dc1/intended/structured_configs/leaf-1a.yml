@@ -103,9 +103,10 @@ ip_name_server:
   - name: MGMT
     servers:
     - ip_address: 1.1.1.1
-ip_radius_source_interfaces:
-- name: Management1
-  vrf: MGMT
+ip_radius:
+  vrfs:
+  - name: MGMT
+    source_interface: Management1
 management_api_http:
   enable_vrfs:
   - name: MGMT
