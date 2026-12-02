@@ -64,9 +64,9 @@ Serial Number: HBG25390SRN
 
 ##### IPv6
 
-| Management Interface | Description | Type | VRF | IPv6 Address | IPv6 Gateway | ND RA Disabled | ND RA RX Accept | ND Managed Config Flag | ND Other Config Flag | ND Cache | ND RA DNS Servers |
-| -------------------- | ----------- | ---- | --- | ------------ | ------------ | -------------- | --------------- | ---------------------- | -------------------- | -------- | ----------------- |
-| Management1 | OOB_MANAGEMENT | oob | MGMT | - | - | - | - | - | - | - | - |
+| Management Interface | Description | Type | VRF | IPv6 Address | IPv6 Gateway |
+| -------------------- | ----------- | ---- | --- | ------------ | ------------ |
+| Management1 | OOB_MANAGEMENT | oob | MGMT | - | - |
 
 #### Management Interfaces Device Configuration
 
@@ -134,10 +134,10 @@ clock timezone America/Detroit
 
 NTP servers VRF: MGMT
 
-| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Source Address | Key |
-| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | -------------- | --- |
-| 129.6.15.28 | True | - | - | - | - | - | - | - | - |
-| 129.6.15.29 | - | - | - | - | - | - | - | - | - |
+| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Key |
+| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | --- |
+| 129.6.15.28 | True | - | - | - | - | - | - | - |
+| 129.6.15.29 | - | - | - | - | - | - | - | - |
 
 #### NTP Device Configuration
 
@@ -152,9 +152,9 @@ ntp server vrf MGMT 129.6.15.29
 
 #### Management API HTTP Summary
 
-| HTTP | HTTPS | UNIX-Socket | Default Services | Session Timeout |
-| ---- | ----- | ----------- | ---------------- | --------------- |
-| False | True | - | - | 1440 minutes |
+| HTTP | HTTPS | UNIX-Socket | Default Services |
+| ---- | ----- | ----------- | ---------------- |
+| False | True | - | - |
 
 #### Management API VRF Access
 
@@ -202,7 +202,7 @@ radius-server host 1.1.1.1 vrf MGMT key 7 <removed>
 | --- | --------------- |
 | MGMT | Management1 |
 
-#### IP RADIUS Source Interfaces Device Configuration
+#### IP SOURCE Source Interfaces Device Configuration
 
 ```eos
 !
@@ -213,9 +213,9 @@ ip radius vrf MGMT source-interface Management1
 
 #### AAA Server Groups Summary
 
-| Server Group Name | Type | VRF | IP address | TLS Enabled | TLS Port |
-| ----------------- | ---- | --- | ---------- | ----------- | -------- |
-| DOT1X | radius | MGMT | 1.1.1.1 | - | - |
+| Server Group Name | Type | VRF | IP address |
+| ----------------- | ---- | --- | ---------- |
+| DOT1X | radius | MGMT | 1.1.1.1 |
 
 #### AAA Server Groups Device Configuration
 
@@ -259,9 +259,9 @@ aaa accounting dot1x default start-stop group radius
 
 #### TerminAttr Daemon Summary
 
-| CV Compression | CloudVision Servers | VRF | Authentication | Smash Excludes | Sysdb Excludes | Ingest Exclude | Bypass AAA |
-| -------------- | ------------------- | --- | -------------- | -------------- | -------------- | -------------- | ---------- |
-| gzip | apiserver.cv-staging.corp.arista.io:443 | MGMT | token-secure,/tmp/cv-onboarding-token | ale,flexCounter,hardware,kni,pulse,strata | /Sysdb/cell/1/agent,/Sysdb/cell/2/agent | - | True |
+| CV Compression | CloudVision Servers | VRF | Authentication | Smash Excludes | Ingest Exclude | Bypass AAA |
+| -------------- | ------------------- | --- | -------------- | -------------- | -------------- | ---------- |
+| gzip | apiserver.cv-staging.corp.arista.io:443 | MGMT | token-secure,/tmp/cv-onboarding-token | ale,flexCounter,hardware,kni,pulse,strata | /Sysdb/cell/1/agent,/Sysdb/cell/2/agent | True |
 
 #### TerminAttr Daemon Device Configuration
 
@@ -349,6 +349,7 @@ vlan internal order ascending range 1006 1199
 | 33 | v33 | - |
 | 44 | AGPDemo | - |
 | 116 | RVs | - |
+| 300 | THREEHUNDRED | - |
 | 999 | BLACKHOLE | - |
 | 4094 | MLAG | MLAG |
 
@@ -380,6 +381,9 @@ vlan 44
 vlan 116
    name RVs
 !
+vlan 300
+   name THREEHUNDRED
+!
 vlan 999
    name BLACKHOLE
 !
@@ -398,8 +402,8 @@ vlan 4094
 
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | Channel-Group |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | ------------- |
-| Ethernet1 | L2_spine-1_Ethernet4 | *trunk | *20-23,25,33,44,116,999 | *- | *- | 1 |
-| Ethernet2 | L2_spine-2_Ethernet4 | *trunk | *20-23,25,33,44,116,999 | *- | *- | 1 |
+| Ethernet1 | L2_spine-1_Ethernet4 | *trunk | *20-23,25,33,44,116,300,999 | *- | *- | 1 |
+| Ethernet2 | L2_spine-2_Ethernet4 | *trunk | *20-23,25,33,44,116,300,999 | *- | *- | 1 |
 | Ethernet23 | MLAG_leaf-2a_Ethernet23 | *trunk | *- | *- | *MLAG | 23 |
 | Ethernet24 | MLAG_leaf-2a_Ethernet24 | *trunk | *- | *- | *MLAG | 23 |
 
@@ -438,7 +442,7 @@ interface Ethernet24
 
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | LACP Fallback Timeout | LACP Fallback Mode | MLAG ID | EVPN ESI |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | --------------------- | ------------------ | ------- | -------- |
-| Port-Channel1 | L2_DC1-SPINES_Port-Channel3 | trunk | 20-23,25,33,44,116,999 | - | - | - | - | 1 | - |
+| Port-Channel1 | L2_DC1-SPINES_Port-Channel3 | trunk | 20-23,25,33,44,116,300,999 | - | - | - | - | 1 | - |
 | Port-Channel23 | MLAG_leaf-2a_Port-Channel23 | trunk | - | - | MLAG | - | - | - | - |
 
 #### Port-Channel Interfaces Device Configuration
@@ -448,7 +452,7 @@ interface Ethernet24
 interface Port-Channel1
    description L2_DC1-SPINES_Port-Channel3
    no shutdown
-   switchport trunk allowed vlan 20-23,25,33,44,116,999
+   switchport trunk allowed vlan 20-23,25,33,44,116,300,999
    switchport mode trunk
    switchport
    mlag 1
@@ -520,7 +524,7 @@ no ip routing vrf MGMT
 | VRF | Routing Enabled |
 | --- | --------------- |
 | default | False |
-| MGMT | False |
+| MGMT | false |
 
 ### Static Routes
 

@@ -103,10 +103,9 @@ ip_name_server:
   - name: MGMT
     servers:
     - ip_address: 1.1.1.1
-ip_radius:
-  vrfs:
-  - name: MGMT
-    source_interface: Management1
+ip_radius_source_interfaces:
+- name: Management1
+  vrf: MGMT
 management_api_http:
   enable_vrfs:
   - name: MGMT
@@ -165,7 +164,7 @@ port_channel_interfaces:
     enabled: true
     mode: trunk
     trunk:
-      allowed_vlan: 20-23,25,33,44,116,999
+      allowed_vlan: 20-23,25,33,44,116,300,999
 radius_server:
   vrfs:
   - name: MGMT
@@ -241,6 +240,11 @@ vlans:
     - DC1
 - id: 116
   name: RVs
+  metadata:
+    tenants:
+    - DC1
+- id: 300
+  name: THREEHUNDRED
   metadata:
     tenants:
     - DC1
